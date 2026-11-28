@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Obsidian で開く</title>
+<style>body{font:16px -apple-system,sans-serif;padding:24px;line-height:1.6}a{font-size:20px}</style>
+<p id="m">Obsidian を開いています…</p>
+<p><a id="a" href="#">開かないときはここをタップ</a></p>
+<script>
+// #<vault>/<path> または #<path>（既定の vault は work）。# より後ろはサーバーに送られない
+var h = decodeURIComponent(location.hash.slice(1));
+var vault = "work";
+var m = h.match(/^vault=([^&]+)&(.*)$/); if (m) { vault = m[1]; h = m[2]; }
+var file = h.replace(/\.md$/, "");
+var url = "obsidian://open?vault=" + encodeURIComponent(vault) + "&file=" + encodeURIComponent(file);
+document.getElementById("a").href = url;
+if (file) { location.href = url; } else { document.getElementById("m").textContent = "開くノートが指定されていません"; }
+</script>
